@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIT OCW Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+
+  <!-- ── Header ──────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-logo">🎓</div>
+    <div class="header-info">
+      <h1>MIT OCW Sync</h1>
+      <p>Scan → Obsidian with auto due dates</p>
+    </div>
+  </header>
+
+  <!-- ── Current URL Banner ────────────────────────────────────────────── -->
+  <div class="url-banner" id="url-banner">
+    <span class="url-icon">🔗</span>
+    <div class="url-info">
+      <span class="url-text" id="url-text">Detecting page…</span>
+      <span id="url-status" class="url-warn">Checking…</span>
+    </div>
+  </div>
+
+  <!-- ── Main Settings ─────────────────────────────────────────────────── -->
+  <div class="section">
+    <div class="section-title">⚙️ Settings</div>
+    <div class="settings-grid">
+
+      <div class="field-row">
+        <label for="api-key">API Key</label>
+        <input type="password" id="api-key" placeholder="Obsidian Local REST API key…" autocomplete="off"
+          spellcheck="false" />
+      </div>
+      <div class="tip-row">
+        💡 In Obsidian Local REST API plugin → enable <strong>Non-SSL Server</strong> (HTTP port 27123)
+      </div>
+
+      <div class="field-row">
+        <label for="start-date">Start Date</label>
+        <input type="date" id="start-date"
+          title="Your personal course start date — used to calculate weekly due dates" />
+      </div>
+
+      <div class="field-row">
+        <label></label>
+        <button class="btn btn-save" id="btn-save">💾 Save</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Action Buttons ────────────────────────────────────────────────── -->
+  <div class="actions">
+    <button class="btn btn-primary" id="btn-scan" disabled>
+      🔍 Deep Scan &amp; Sync to Obsidian
+    </button>
+    <button class="btn btn-secondary" id="btn-copy-links" disabled>
+      📋 Copy Lecture Links (for NotebookLM)
+    </button>
+  </div>
+
+  <!-- ── Status Bar ────────────────────────────────────────────────────── -->
+  <div class="status-bar">
+    <div class="dot" id="status-dot"></div>
+    <span class="status-text" id="status-text">Ready</span>
+  </div>
+
+  <!-- ── Progress / Log ────────────────────────────────────────────────── -->
+  <div class="progress-area" id="progress-area">
+    <div class="progress-header">📡 Scan Log</div>
+    <ul class="log-list" id="log-list"></ul>
+  </div>
+
+  <!-- ── Advanced Settings (collapsible) ───────────────────────────────── -->
+  <details class="advanced">
+    <summary>Advanced</summary>
+    <div class="section">
+      <div class="settings-grid">
+        <div class="field-row">
+          <label for="obsidian-port">Port</label>
+          <input type="number" id="obsidian-port" value="27124" min="1" max="65535"
+            title="Obsidian Local REST API port (default: 27124)" />
+          <button class="btn btn-save" id="btn-save-port" style="margin-left:4px;">Save</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- ── Footer ────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <a href="https://ocw.mit.edu" target="_blank">MIT OpenCourseWare</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/coddingtonbear/obsidian-local-rest-api" target="_blank">Obsidian REST API</a>
+  </footer>
+
+  <!-- Scripts (order matters: scanner and noteBuilder expose globals) -->
+  <script src="scanner.js"></script>
+  <script src="noteBuilder.js"></script>
+  <script src="popup.js"></script>
+</body>
+
+</html>
